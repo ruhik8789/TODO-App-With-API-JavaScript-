@@ -19,8 +19,7 @@ export function renderTodos() {
 
     filteredTodos.forEach(todo => {
 
-        const card =
-            createTodoCard(todo);
+        const card = createTodoCard(todo);
 
         todoList.appendChild(card);
     });
@@ -48,14 +47,9 @@ function getFilteredTodos() {
 
 function createTodoCard(todo) {
 
-    const card =
-        document.createElement("div");
+    const card = document.createElement("div");
 
-    card.className =
-        `todo-card ${todo.completed
-            ? "completed"
-            : ""
-        }`;
+    card.className = `todo-card ${todo.completed ? "completed" : ""}`;
 
     card.innerHTML = `
         <h3 class="todo-title">
@@ -112,26 +106,15 @@ function createTodoCard(todo) {
 
 export function updateStats() {
 
-    const total =
-        state.todos.length;
+    const total = state.todos.length;
 
-    const completed =
-        state.todos.filter(
-            todo => todo.completed
-        ).length;
+    const completed = state.todos.filter(todo => todo.completed).length;
 
-    const pending =
-        total - completed;
+    const pending = total - completed;
 
-    document.getElementById(
-        "totalTodos"
-    ).textContent = total;
+    document.getElementById("totalTodos").textContent = total;
 
-    document.getElementById(
-        "completedTodos"
-    ).textContent = completed;
+    document.getElementById("completedTodos").textContent = completed;
 
-    document.getElementById(
-        "pendingTodos"
-    ).textContent = pending;
+    document.getElementById("pendingTodos").textContent = pending;
 }

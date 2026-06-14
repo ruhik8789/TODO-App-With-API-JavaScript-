@@ -1,53 +1,22 @@
-import { getTodos }
-    from "./api.js";
+import { getTodos } from "./api.js";
 
-import { state }
-    from "./state.js";
+import { state } from "./state.js";
 
-import {
-    renderTodos
-}
-    from "./ui.js";
+import { renderTodos } from "./ui.js";
 
-import {
-    debounce,
-    showToast,
-    showLoader,
-    hideLoader,
-    initializeTheme,
-    toggleTheme
-}
-    from "./utils.js";
+import { debounce, showToast, showLoader, hideLoader, initializeTheme, toggleTheme } from "./utils.js";
 
-const todoInput =
-    document.getElementById(
-        "todoInput"
-    );
+const todoInput = document.getElementById("todoInput");
 
-const addTodoBtn =
-    document.getElementById(
-        "addTodoBtn"
-    );
+const addTodoBtn = document.getElementById("addTodoBtn");
 
-const searchInput =
-    document.getElementById(
-        "searchInput"
-    );
+const searchInput = document.getElementById("searchInput");
 
-const todoList =
-    document.getElementById(
-        "todoList"
-    );
+const todoList = document.getElementById("todoList");
 
-const filterButtons =
-    document.querySelectorAll(
-        ".filter-btn"
-    );
+const filterButtons = document.querySelectorAll(".filter-btn");
 
-const themeToggle =
-    document.getElementById(
-        "themeToggle"
-    );
+const themeToggle = document.getElementById("themeToggle");
 
 /* -------------------
    APP INIT
@@ -55,23 +24,17 @@ const themeToggle =
 
 async function init() {
 
-    initializeTheme(
-        state.isDarkMode
-    );
+    initializeTheme(state.isDarkMode);
 
     try {
-
         showLoader();
 
-        const todos =
-            await getTodos();
+        const todos = await getTodos();
 
-        state.todos =
-            todos.map(todo => ({
+        state.todos = todos.map(todo => ({
                 id: todo.id,
                 title: todo.title,
-                completed:
-                    todo.completed
+                completed: todo.completed
             }));
 
         renderTodos();
@@ -80,12 +43,9 @@ async function init() {
 
         console.error(error);
 
-        showToast(
-            "Failed to load todos"
-        );
+        showToast("Failed to load todos");
 
     } finally {
-
         hideLoader();
     }
 }
@@ -98,14 +58,11 @@ init();
 
 function addTodo() {
 
-    const title =
-        todoInput.value.trim();
+    const title = todoInput.value.trim();
 
     if (!title) {
 
-        showToast(
-            "Enter a todo"
-        );
+        showToast("Enter a todo");
 
         return;
     }
@@ -119,32 +76,21 @@ function addTodo() {
         completed: false
     };
 
-    state.todos.unshift(
-        newTodo
-    );
+    state.todos.unshift(newTodo);
 
     todoInput.value = "";
 
     renderTodos();
 
-    showToast(
-        "Todo Added"
-    );
+    showToast("Todo Added");
 }
 
-addTodoBtn.addEventListener(
-    "click",
-    addTodo
-);
+addTodoBtn.addEventListener("click", addTodo);
 
-todoInput.addEventListener(
-    "keypress",
+todoInput.addEventListener("keypress",
     event => {
 
-        if (
-            event.key === "Enter"
-        ) {
-
+        if (event.key === "Enter") { 
             addTodo();
         }
     }
@@ -154,13 +100,9 @@ todoInput.addEventListener(
    SEARCH
 ------------------- */
 
-searchInput.addEventListener(
-    "input",
+searchInput.addEventListener("input", debounce(event => {
 
-    debounce(event => {
-
-        state.searchTerm =
-            event.target.value;
+        state.searchTerm = event.target.value;
 
         renderTodos();
 
@@ -173,23 +115,14 @@ searchInput.addEventListener(
 
 filterButtons.forEach(button => {
 
-    button.addEventListener(
-        "click",
-        () => {
+    button.addEventListener("click", () => {
 
-            filterButtons.forEach(
-                btn =>
-                    btn.classList.remove(
-                        "active"
-                    )
+            filterButtons.forEach(btn => btn.classList.remove("active")
             );
 
-            button.classList.add(
-                "active"
-            );
+            button.classList.add("active");
 
-            state.filter =
-                button.dataset.filter;
+            state.filter = button.dataset.filter;
 
             renderTodos();
         }
@@ -200,32 +133,20 @@ filterButtons.forEach(button => {
    EVENT DELEGATION
 ------------------- */
 
-todoList.addEventListener(
-    "click",
-    event => {
+todoList.addEventListener("click", event => {
 
-        const action =
-            event.target.dataset.action;
+        const action = event.target.dataset.action;
 
-        const id =
-            Number(
-                event.target.dataset.id
-            );
+        const id = Number(event.target.dataset.id);
 
         if (!action) return;
 
-        if (
-            action === "toggle"
-        ) {
-
-            toggleTodo(id);
+        if (action === "toggle") {
+             toggleTodo(id);
         }
 
-        if (
-            action === "delete"
-        ) {
-
-            deleteTodo(id);
+        if (action === "delete") {
+             deleteTodo(id);
         }
     }
 );
@@ -236,23 +157,15 @@ todoList.addEventListener(
 
 function toggleTodo(id) {
 
-    const todo =
-        state.todos.find(
-            todo => todo.id === id
-        );
+    const todo = state.todos.find(todo => todo.id === id);
 
     if (!todo) return;
 
-    todo.completed =
-        !todo.completed;
+    todo.completed = !todo.completed;
 
     renderTodos();
 
-    showToast(
-        todo.completed
-            ? "Marked Complete"
-            : "Marked Pending"
-    );
+    showToast(todo.completed ? "Marked Complete" : "Marked Pending");
 }
 
 /* -------------------
@@ -261,32 +174,21 @@ function toggleTodo(id) {
 
 function deleteTodo(id) {
 
-    state.todos =
-        state.todos.filter(
-            todo => todo.id !== id
-        );
+    state.todos = state.todos.filter(todo => todo.id !== id);
 
     renderTodos();
 
-    showToast(
-        "Todo Deleted"
-    );
+    showToast("Todo Deleted");
 }
 
 /* -------------------
    DARK MODE
 ------------------- */
 
-themeToggle.addEventListener(
-    "click",
-    () => {
+themeToggle.addEventListener("click", () => {
 
-        const isDark =
-            toggleTheme();
+        const isDark = toggleTheme();
 
-        themeToggle.textContent =
-            isDark
-                ? "☀️"
-                : "🌙";
+        themeToggle.textContent = isDark ? "☀️" : "🌙";
     }
 );
