@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Todo Dashboard</title>
+
+        <link rel="stylesheet" href="./css/variables.css" />
+        <link rel="stylesheet" href="./css/style.css" />
+    </head>
+
+    <body>
+
+        <div class="app-container">
+
+            <!-- Header -->
+            <header class="header">
+
+                <div>
+                    <h1>Todo Dashboard</h1>
+                    <p>Manage your tasks efficiently</p>
+                </div>
+
+                <button id="themeToggle" class="theme-btn">
+                    🌙
+                </button>
+
+            </header>
+
+            <!-- Stats -->
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <h2 id="totalTodos">0</h2>
+                    <span>Total Tasks</span>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="completedTodos">0</h2>
+                    <span>Completed</span>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="pendingTodos">0</h2>
+                    <span>Pending</span>
+                </div>
+
+            </section>
+
+            <!-- Add Todo -->
+
+            <section class="add-todo">
+
+                <input id="todoInput" type="text" placeholder="Add a new task..." />
+
+                <button id="addTodoBtn">
+                    Add Task
+                </button>
+
+            </section>
+
+            <!-- Search -->
+
+            <section class="search-section">
+
+                <input id="searchInput" type="text" placeholder="Search todos..." />
+
+            </section>
+
+            <!-- Filters -->
+
+            <section class="filters">
+
+                <button class="filter-btn active" data-filter="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-filter="active">
+                    Active
+                </button>
+
+                <button class="filter-btn" data-filter="completed">
+                    Completed
+                </button>
+
+            </section>
+
+            <!-- Loader -->
+
+            <div id="loader" class="loader hidden"></div>
+
+            <!-- Todo List -->
+
+            <section id="todoList" class="todo-list"></section>
+
+        </div>
+
+        <!-- Toast -->
+
+        <div id="toast" class="toast"></div>
+
+        <script type="module" src="./js/app.js"></script>
+
+    </body>
+
+</html>

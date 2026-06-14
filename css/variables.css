@@ -1,0 +1,21 @@
+:root {
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --bg: #f5f7fb;
+    --card-bg: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+    --bg: #111827;
+    --card-bg: #1f2937;
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --border: #374151;
+}
